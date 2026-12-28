@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bevy Cheetah</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23f59e0b'/%3E%3C/svg%3E">
+    <style>
+      body { margin: 0; background: #172033; color: #f9fafb; font-family: system-ui, sans-serif; }
+      main { position: relative; block-size: 100dvh; }
+      #bevy-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; min-width: 0 !important; min-height: 0 !important; }
+      #bevy-canvas:focus-visible { outline: 2px solid #f59e0b; outline-offset: -2px; }
+      .message { position: absolute; inset: 0; display: none; place-items: center; padding: 24px; overflow: auto; line-height: 1.5; background: #172033; }
+    </style>
+  </head>
+  <body>
+    <main id="stage" aria-label="Bevy Cheetah 3D scene">
+      <canvas id="bevy-canvas" aria-label="A rotating amber cube"></canvas>
+      <div id="message" class="message" role="alert"></div>
+    </main>
+    <link data-trunk rel="rust" data-wasm-opt="z" data-wasm-opt-params="--enable-bulk-memory --enable-nontrapping-float-to-int" data-bindgen-target="web" />
+  </body>
+</html>

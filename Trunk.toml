@@ -1,0 +1,42 @@
+[build]
+target = "index.html"
+release = false
+public_url = "./"
+filehash = true
+pattern_preload = ""
+pattern_script = """<script type="module">
+const message = document.querySelector('#message');
+const showMessage = (text) => {
+  if (message) {
+    message.textContent = text;
+    message.style.display = 'grid';
+  }
+};
+
+let adapter;
+try {
+  adapter = await navigator.gpu?.requestAdapter();
+} catch (error) {
+  adapter = null;
+}
+
+if (!adapter) {
+  showMessage('This game needs a browser with WebGPU enabled. Use a current desktop browser or enable WebGPU, then reload.');
+} else {
+  try {
+    const { default: init } = await import('{base}{js}');
+    await init({ module_or_path: '{base}{wasm}' });
+  } catch (error) {
+    console.error(error);
+    showMessage('The game failed to load. Please reload or try a current browser.');
+  }
+}
+</script>"""
+
+[serve]
+addresses = ["127.0.0.1"]
+port = 8080
+open = false
+
+[watch]
+ignore = ["target", "dist"]
