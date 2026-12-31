@@ -8,16 +8,25 @@
     <style>
       body { margin: 0; background: #172033; color: #f9fafb; font-family: system-ui, sans-serif; }
       main { position: relative; block-size: 100dvh; }
-      #bevy-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; min-width: 0 !important; min-height: 0 !important; }
-      #bevy-canvas:focus-visible { outline: 2px solid #f59e0b; outline-offset: -2px; }
+      #bevy-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; min-width: 0 !important; min-height: 0 !important; outline: 0; }
+      #bevy-canvas:focus-visible:not([data-playing]) { outline: 2px solid #40546a; outline-offset: -2px; }
       .message { position: absolute; inset: 0; display: none; place-items: center; padding: 24px; overflow: auto; line-height: 1.5; background: #172033; }
     </style>
   </head>
   <body>
-    <main id="stage" aria-label="Bevy Cheetah 3D scene">
-      <canvas id="bevy-canvas" aria-label="A rotating amber cube"></canvas>
+    <main id="stage" aria-label="Bevy Cheetah 3D scene: an orange-gold bean on a white checkerboard">
+      <canvas id="bevy-canvas" aria-label="An orange-gold bean on a white tiled platform with a black base. Move with W A S D."></canvas>
       <div id="message" class="message" role="alert"></div>
     </main>
+    <script>
+      const canvas = document.getElementById('bevy-canvas');
+      const markPlaying = () => canvas.dataset.playing = '';
+      canvas.addEventListener('pointerdown', markPlaying);
+      canvas.addEventListener('keydown', (event) => {
+        if (['KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(event.code)) markPlaying();
+      }, true);
+      canvas.addEventListener('blur', () => delete canvas.dataset.playing);
+    </script>
     <link data-trunk rel="rust" data-wasm-opt="z" data-wasm-opt-params="--enable-bulk-memory --enable-nontrapping-float-to-int" data-bindgen-target="web" />
   </body>
 </html>

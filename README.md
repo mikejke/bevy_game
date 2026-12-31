@@ -1,7 +1,6 @@
 # Bevy Game
 
-A small 3D game prototype built with Bevy 0.20.1. The current scene is a rotating amber cube, lit by a single directional light. It fills the browser viewport and stays in frame in portrait and landscape.
-
+A small 3D game prototype built with Bevy 0.20.1.
 ## Run locally
 
 Run commands from the repository root. The browser build uses Rust 1.100.1, the `wasm32-unknown-unknown` target, and Trunk 0.22.3.
@@ -37,8 +36,8 @@ npm run check        # format, lint, test, build, and run browser checks
 | Command | What it checks |
 | --- | --- |
 | `npm run clippy` | Native targets and WASM, treating warnings as errors |
-| `cargo test --locked` | Headless scene setup, rotation, and camera framing |
-| `npm run test:browser` | Rendering, animation, resizing, WebGPU errors, WASM size, and frame timing |
+| `cargo test --locked` | Headless scene setup, smooth WASD steering and facing, acceleration and braking, movement animation, ball pickup and throwing, edge sliding, and camera framing |
+| `npm run test:browser` | Rendering the studio backdrop, checker platform, charcoal base, LED, and tabby; keyboard movement, edge sliding, resizing, WebGPU errors, WASM size, and frame timing |
 
 `npm run check` builds into `target/web-check/`, separate from the dev server. The browser test serves that build at `/bevy_game/` on a temporary local port to verify relative asset paths. To test a release in `dist/`, run `DIST_DIR=dist npm run test:browser`.
 
